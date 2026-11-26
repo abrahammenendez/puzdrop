@@ -33,7 +33,7 @@ def test_clues_are_ordered_by_grid_position_not_source_numbering(simple_payload)
 def test_short_rows_are_padded_with_black_squares(payload):
     puzzle = build_puzzle(
         payload(
-            board="SOL\r\nOSO\r\nLA",
+            grid=["SOL", "OSO", "LA"],
             across=[(0, 0, "a"), (1, 0, "b"), (2, 0, "c")],
             down=[(0, 0, "d"), (0, 1, "e"), (0, 2, "f")],
         ),
@@ -47,7 +47,7 @@ def test_short_rows_are_padded_with_black_squares(payload):
 def test_spanish_characters_survive_the_round_trip(payload, tmp_path):
     puzzle = build_puzzle(
         payload(
-            board="AÑO\r\nÉSE\r\nOS#",
+            grid=["AÑO", "ÉSE", "OS#"],
             across=[(0, 0, "Periodo de 12 meses"), (1, 0, "Aquél"), (2, 0, "Plural")],
             down=[(0, 0, "Prefijo"), (0, 1, "Con eñe"), (0, 2, "Vocal doble")],
         ),
@@ -80,7 +80,7 @@ def test_characters_with_no_latin1_form_become_question_marks():
 def test_validate_rejects_a_puzzle_with_empty_clues(payload):
     puzzle = build_puzzle(
         payload(
-            board="SOL\r\nOSO\r\nLA#",
+            grid=["SOL", "OSO", "LA#"],
             across=[(0, 0, "Astro rey"), (1, 0, ""), (2, 0, "Nota y vocal")],
             down=[(0, 0, "d"), (0, 1, "e"), (0, 2, "f")],
         ),
@@ -95,7 +95,7 @@ def test_validate_rejects_a_puzzle_with_empty_clues(payload):
 def test_validate_rejects_a_grid_letter_outside_latin1(payload):
     puzzle = build_puzzle(
         payload(
-            board="SOĆ\r\nOSO\r\nLA#",
+            grid=["SOĆ", "OSO", "LA#"],
             across=[(0, 0, "a"), (1, 0, "b"), (2, 0, "c")],
             down=[(0, 0, "d"), (0, 1, "e"), (0, 2, "f")],
         ),
@@ -111,9 +111,9 @@ def test_validate_accepts_a_complete_puzzle(simple_payload):
     validate(build_puzzle(simple_payload, DATE, TITLE))
 
 
-def test_empty_board_is_rejected(payload):
+def test_empty_grid_is_rejected(payload):
     with pytest.raises(SourcePayloadError, match="no grid rows"):
-        build_puzzle(payload(board="", across=[], down=[]), DATE, TITLE)
+        build_puzzle(payload(grid=[], across=[], down=[]), DATE, TITLE)
 
 
 def test_unexpected_payload_shape_is_rejected():

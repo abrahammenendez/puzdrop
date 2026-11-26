@@ -60,8 +60,8 @@ def to_latin1(text: str) -> str:
     return "".join(folded).encode("latin-1", "replace").decode("latin-1")
 
 
-def _parse_grid(board: str) -> tuple[list[str], int, int]:
-    rows = [row for row in board.splitlines() if row]
+def _parse_grid(rows: list[str]) -> tuple[list[str], int, int]:
+    rows = [row for row in rows if row]
     if not rows:
         raise SourcePayloadError("payload contains no grid rows")
 
@@ -78,12 +78,12 @@ def _entries(payload_entries: dict[str, Any], direction: str) -> Clues:
     }
 
 
-def _unpack(payload: dict[str, Any]) -> tuple[str, Clues, Clues, str]:
+def _unpack(payload: dict[str, Any]) -> tuple[list[str], Clues, Clues, str]:
     try:
         attributes = payload["data"]["attributes"]
         config = attributes["config"]
         return (
-            config["board"],
+            ["".join(row) for row in config["grid"]],
             _entries(config["entries"], "across"),
             _entries(config["entries"], "down"),
             attributes.get("author") or "",
@@ -93,9 +93,9 @@ def _unpack(payload: dict[str, Any]) -> tuple[str, Clues, Clues, str]:
 
 
 def build_puzzle(payload: dict[str, Any], date: str, title: str) -> puz.Puzzle:
-    board, across_clues, down_clues, author = _unpack(payload)
+    grid, across_clues, down_clues, author = _unpack(payload)
 
-    rows, width, height = _parse_grid(board)
+    rows, width, height = _parse_grid(grid)
     solution = "".join(
         PUZ_BLACK if cell == BLACK else cell for row in rows for cell in row
     )

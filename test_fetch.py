@@ -179,7 +179,7 @@ def test_a_generated_file_is_named_after_the_date_and_reads_back(
 def test_a_file_that_does_not_read_back_is_rejected(monkeypatch, tmp_path, payload):
     puzzle = build_puzzle(
         payload(
-            board="SOL\r\nOSO\r\nLA#",
+            grid=["SOL", "OSO", "LA#"],
             across=[(0, 0, "a"), (1, 0, "b"), (2, 0, "c")],
             down=[(0, 0, "d"), (0, 1, "e"), (0, 2, "f")],
         ),

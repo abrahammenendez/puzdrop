@@ -9,7 +9,7 @@ import pytest
 
 @pytest.fixture
 def payload():
-    def build(board, across, down, author="Autora Ficticia"):
+    def build(grid, across, down, author="Autora Ficticia"):
         def entries(items):
             return {
                 str(number): {"row": row, "col": col, "clue": clue}
@@ -21,7 +21,7 @@ def payload():
                 "attributes": {
                     "author": author,
                     "config": {
-                        "board": board,
+                        "grid": [list(row) for row in grid],
                         "entries": {
                             "across": entries(across),
                             "down": entries(down),
@@ -40,7 +40,7 @@ def simple_payload(payload):
     #   O S O
     #   L A #
     return payload(
-        board="SOL\r\nOSO\r\nLA#",
+        grid=["SOL", "OSO", "LA#"],
         across=[(0, 0, "Astro rey"), (1, 0, "Plantigrado"), (2, 0, "Nota y vocal")],
         down=[(0, 0, "Astro y nota"), (0, 1, "Contrario a nuevo"), (0, 2, "Articulo")],
     )
